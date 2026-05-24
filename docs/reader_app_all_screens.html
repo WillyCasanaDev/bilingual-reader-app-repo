@@ -1,0 +1,373 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Source+Code+Pro:wght@400&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .screen-wrap { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 2rem; }
+  .screen-label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .screen-label span { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 20px; padding: 2px 10px; font-size: 10px; }
+  .app-frame { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+
+  .topnav { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .app-logo { font-family: 'Lora', serif; font-size: 15px; font-weight: 500; color: var(--color-text-primary); display: flex; align-items: center; gap: 7px; }
+  .logo-icon { width: 22px; height: 22px; background: #2c2318; border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+  .nav-btn-primary { background: #2c2318; color: #f5f0e8; border: none; border-radius: 8px; padding: 7px 14px; font-family: 'Lora', serif; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .screen-body { padding: 20px; }
+  .section-title { font-family: 'Lora', serif; font-size: 12px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 14px; }
+  .divider { height: 0.5px; background: var(--color-border-tertiary); margin: 20px 0; }
+
+  .book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .book-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; cursor: pointer; }
+  .book-cover { height: 100px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .book-cover-title { font-family: 'Lora', serif; font-size: 10px; font-weight: 500; text-align: center; padding: 0 8px; line-height: 1.4; }
+  .cover-1 { background: #2c3e50; } .cover-1 .book-cover-title { color: #ecf0f1; }
+  .cover-2 { background: #4a3728; } .cover-2 .book-cover-title { color: #f5ebe0; }
+  .cover-3 { background: #1a3a4a; } .cover-3 .book-cover-title { color: #dce8ed; }
+  .cover-4 { background: #3b2f4a; } .cover-4 .book-cover-title { color: #ede8f5; }
+  .cover-5 { background: #2d4a2d; } .cover-5 .book-cover-title { color: #e0f0e0; }
+  .book-meta { padding: 8px 10px; }
+  .book-meta-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .book-meta-author { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .progress-bar { height: 3px; background: var(--color-background-secondary); border-radius: 2px; overflow: hidden; }
+  .progress-fill-app { height: 100%; background: #8c6d3f; border-radius: 2px; }
+  .book-card-add { border: 0.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-lg); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 146px; cursor: pointer; gap: 6px; }
+  .add-icon { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--color-border-secondary); display: flex; align-items: center; justify-content: center; color: var(--color-text-tertiary); font-size: 18px; }
+  .add-label { font-size: 11px; color: var(--color-text-tertiary); font-family: 'Lora', serif; }
+  .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 500; }
+  .badge-ready { background: #EAF3DE; color: #27500A; }
+  .badge-processing { background: #FAEEDA; color: #633806; }
+  .recent-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); cursor: pointer; }
+  .recent-row:last-child { border-bottom: none; }
+  .recent-cover { width: 36px; height: 48px; border-radius: 4px; flex-shrink: 0; }
+  .recent-info { flex: 1; min-width: 0; }
+  .recent-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .recent-sub { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+  .recent-arrow { color: var(--color-text-tertiary); font-size: 16px; }
+
+  .upload-zone { border: 1.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-lg); padding: 40px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; cursor: pointer; margin-bottom: 20px; }
+  .upload-icon-circle { width: 48px; height: 48px; border-radius: 50%; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+  .upload-main-text { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .upload-sub-text { font-size: 12px; color: var(--color-text-tertiary); }
+  .upload-or { font-size: 12px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 10px; width: 100%; max-width: 260px; margin: 0 auto; }
+  .upload-or::before, .upload-or::after { content: ''; flex: 1; height: 0.5px; background: var(--color-border-tertiary); }
+  .btn-outline { border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); border-radius: var(--border-radius-md); padding: 9px 20px; font-size: 13px; cursor: pointer; display: block; width: 100%; max-width: 260px; margin: 12px auto 0; font-family: inherit; }
+  .btn-primary-full { background: #2c2318; color: #f5f0e8; border: none; border-radius: var(--border-radius-md); padding: 11px 20px; font-size: 13px; cursor: pointer; display: block; width: 100%; font-family: 'Lora', serif; font-weight: 500; margin-top: 16px; }
+  .option-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .option-row:last-of-type { border-bottom: none; }
+  .option-label { font-size: 13px; color: var(--color-text-primary); }
+  .option-desc { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+  .toggle-switch { width: 36px; height: 20px; border-radius: 10px; background: #8c6d3f; position: relative; cursor: pointer; flex-shrink: 0; }
+  .toggle-switch.off { background: var(--color-border-secondary); }
+  .toggle-thumb { width: 16px; height: 16px; background: white; border-radius: 50%; position: absolute; top: 2px; right: 2px; }
+  .toggle-switch.off .toggle-thumb { right: 18px; }
+
+  .processing-book { display: flex; align-items: flex-start; gap: 14px; background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 16px; margin-bottom: 20px; }
+  .proc-cover { width: 52px; height: 70px; border-radius: 5px; background: #2c3e50; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .proc-cover span { font-family: 'Lora', serif; font-size: 9px; color: #ecf0f1; text-align: center; padding: 4px; line-height: 1.3; }
+  .proc-info { flex: 1; min-width: 0; }
+  .proc-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+  .proc-author { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 12px; }
+  .proc-steps { display: flex; flex-direction: column; gap: 8px; }
+  .proc-step { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--color-text-secondary); }
+  .step-icon { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .step-done { background: #EAF3DE; } .step-active { background: #FAEEDA; } .step-pending { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); }
+  .step-label-done { color: var(--color-text-primary); } .step-label-active { color: #633806; font-weight: 500; }
+  .anim-bar { height: 4px; background: var(--color-background-primary); border-radius: 2px; overflow: hidden; margin-top: 10px; }
+  .anim-fill { height: 100%; width: 0%; background: #8c6d3f; border-radius: 2px; animation: filling 3s ease-in-out infinite; }
+  @keyframes filling { 0% { width:0% } 60% { width:68% } 100% { width:68% } }
+  .proc-queue { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+  .queue-header { padding: 10px 14px; background: var(--color-background-secondary); font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .queue-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px; color: var(--color-text-secondary); }
+  .queue-item:last-child { border-bottom: none; }
+  .queue-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-border-secondary); flex-shrink: 0; }
+
+  .detail-hero { display: flex; gap: 18px; padding: 20px; border-bottom: 0.5px solid var(--color-border-tertiary); align-items: flex-start; }
+  .detail-cover { width: 80px; height: 110px; border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #4a3728; }
+  .detail-cover span { font-family: 'Lora', serif; font-size: 10px; color: #f5ebe0; text-align: center; padding: 6px; line-height: 1.4; }
+  .detail-title { font-family: 'Lora', serif; font-size: 16px; font-weight: 500; color: var(--color-text-primary); line-height: 1.4; margin-bottom: 4px; }
+  .detail-author { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 10px; }
+  .detail-stats { display: flex; gap: 14px; }
+  .detail-stat { font-size: 11px; color: var(--color-text-tertiary); }
+  .detail-stat strong { color: var(--color-text-secondary); font-weight: 500; display: block; font-size: 13px; }
+  .detail-options { padding: 16px 20px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .detail-options-title { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { border: 0.5px solid var(--color-border-secondary); border-radius: 20px; padding: 5px 12px; font-size: 12px; color: var(--color-text-secondary); cursor: pointer; }
+  .chip.active { background: #2c2318; color: #f5f0e8; border-color: #2c2318; }
+  .detail-progress { padding: 16px 20px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .prog-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 8px; }
+  .prog-track { height: 4px; background: var(--color-background-secondary); border-radius: 2px; overflow: hidden; }
+  .prog-track-fill { height: 100%; width: 34%; background: #8c6d3f; border-radius: 2px; }
+  .detail-actions { padding: 16px 20px; }
+  .btn-read { background: #2c2318; color: #f5f0e8; border: none; border-radius: var(--border-radius-md); padding: 13px 20px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-family: 'Lora', serif; font-weight: 500; }
+  .btn-delete { border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); border-radius: var(--border-radius-md); padding: 9px 20px; font-size: 13px; cursor: pointer; display: block; width: 100%; margin-top: 8px; font-family: inherit; }
+
+  /* ── Reader screen ── */
+  .reader-topbar { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); gap: 8px; flex-wrap: wrap; background: #f5f0e8; }
+  .reader-book-title { font-family: 'Lora', serif; font-size: 11px; color: #8c7e6a; letter-spacing: 0.06em; text-transform: uppercase; }
+  .toggle-row { display: flex; gap: 6px; align-items: center; }
+  .pill { display: flex; align-items: center; gap: 5px; border-radius: 20px; padding: 3px 10px; font-family: 'Lora', serif; font-size: 10.5px; cursor: pointer; border: 0.5px solid; user-select: none; }
+  .pill-es { background: #f0e8d6; border-color: #c5b99e; color: #7a6040; }
+  .pill-es.on { background: #c8a96e; border-color: #a07840; color: #fff8ee; }
+  .pill-pron { background: #e8eef5; border-color: #a8bcd4; color: #3d6080; }
+  .pill-pron.on { background: #5a8ab0; border-color: #3d6080; color: #edf4fa; }
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.7; flex-shrink: 0; }
+  .reader-body-inner { padding: 22px 28px 14px; background: #f5f0e8; }
+  .chapter-label { font-family: 'Lora', serif; font-size: 10px; color: #a89880; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
+  .chapter-title { font-family: 'Lora', serif; font-size: 15px; font-weight: 500; color: #3d3022; margin-bottom: 18px; line-height: 1.4; }
+  .hint { font-family: 'Lora', serif; font-size: 10px; color: #b0a08a; text-align: center; margin: 0 0 14px; letter-spacing: 0.03em; }
+  .sentence-block { margin-bottom: 14px; border-radius: 6px; padding: 4px 6px; cursor: pointer; border-left: 3px solid transparent; }
+  .sentence-block:hover { background: rgba(200,169,110,0.08); }
+  .sentence-block.active { background: rgba(210,180,100,0.14); border-left-color: #c8a96e; }
+  .sentence-en { font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.76; color: #2c2318; display: block; }
+  .sentence-en .drop-cap { float: left; font-size: 54px; line-height: 0.76; margin: 6px 5px -4px 0; font-family: 'Lora', serif; color: #5c4a2d; }
+  .sentence-en em { font-style: italic; }
+  .layer { overflow: hidden; transition: max-height 0.28s ease, opacity 0.28s ease, margin-top 0.28s ease; max-height: 0; opacity: 0; margin-top: 0; }
+  .layer.show { max-height: 150px; opacity: 1; margin-top: 4px; }
+  .sentence-es { font-family: 'EB Garamond', Georgia, serif; font-size: 14.5px; line-height: 1.65; color: #7a6040; display: block; font-style: italic; padding: 3px 0 3px 10px; border-left: 2px solid #c8a96e; }
+  .sentence-pron { font-family: 'Source Code Pro', monospace; font-size: 12.5px; line-height: 1.7; color: #3a6585; display: block; padding: 3px 0 3px 10px; border-left: 2px solid #7aafd4; letter-spacing: 0.01em; }
+  .para-gap { height: 6px; }
+  .reader-divider { display: flex; align-items: center; gap: 8px; margin: 16px 0; color: #c0ae94; font-family: 'Lora', serif; font-size: 12px; }
+  .reader-divider::before, .reader-divider::after { content: ''; flex: 1; height: 0.5px; background: #d6ccba; }
+  .reader-bottombar { padding: 10px 18px 14px; border-top: 0.5px solid #ddd6c8; background: #f5f0e8; }
+  .progress-reader { background: #ddd6c8; border-radius: 2px; height: 3px; width: 100%; margin-bottom: 10px; overflow: hidden; }
+  .progress-reader-fill { background: #8c6d3f; height: 100%; width: 34%; border-radius: 2px; }
+  .bottom-meta { display: flex; justify-content: space-between; align-items: center; }
+  .page-info { font-family: 'Lora', serif; font-size: 11px; color: #a89880; }
+  .nav-arrows { display: flex; gap: 10px; }
+  .nav-btn { width: 28px; height: 28px; border-radius: 50%; border: 0.5px solid #c5b99e; background: transparent; color: #7a6a54; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; }
+  .nav-btn:hover { background: #ede6d9; }
+  .time-left { font-family: 'Lora', serif; font-size: 11px; color: #a89880; font-style: italic; }
+</style>
+
+<h2 class="sr-only">Five app screen mockups: Library, Upload, Processing, Book Detail, and the bilingual Reader with translation and pronunciation layers.</h2>
+
+<!-- SCREEN 1: LIBRARY -->
+<div class="screen-wrap">
+  <div class="screen-label">Screen 1 <span>Library</span></div>
+  <div class="app-frame">
+    <div class="topnav">
+      <div class="app-logo">
+        <div class="logo-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        Legible
+      </div>
+      <button class="nav-btn-primary"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add book</button>
+    </div>
+    <div class="screen-body">
+      <div class="section-title">My library</div>
+      <div class="book-grid">
+        <div class="book-card"><div class="book-cover cover-1"><span class="book-cover-title">Atomic Habits</span></div><div class="book-meta"><div class="book-meta-title">Atomic Habits</div><div class="book-meta-author">James Clear</div><div class="progress-bar"><div class="progress-fill-app" style="width:72%"></div></div></div></div>
+        <div class="book-card"><div class="book-cover cover-2"><span class="book-cover-title">The Midnight Library</span></div><div class="book-meta"><div class="book-meta-title">The Midnight Library</div><div class="book-meta-author">Matt Haig</div><div class="progress-bar"><div class="progress-fill-app" style="width:34%"></div></div></div></div>
+        <div class="book-card"><div class="book-cover cover-3" style="position:relative;"><span class="book-cover-title">Deep Work</span><div style="position:absolute;top:6px;right:6px;"><span class="badge badge-processing">processing</span></div></div><div class="book-meta"><div class="book-meta-title">Deep Work</div><div class="book-meta-author">Cal Newport</div><div class="progress-bar"><div class="progress-fill-app" style="width:0%"></div></div></div></div>
+        <div class="book-card"><div class="book-cover cover-4"><span class="book-cover-title">Sapiens</span></div><div class="book-meta"><div class="book-meta-title">Sapiens</div><div class="book-meta-author">Y. N. Harari</div><div class="progress-bar"><div class="progress-fill-app" style="width:18%"></div></div></div></div>
+        <div class="book-card"><div class="book-cover cover-5"><span class="book-cover-title">The Lean Startup</span></div><div class="book-meta"><div class="book-meta-title">The Lean Startup</div><div class="book-meta-author">Eric Ries</div><div class="progress-bar"><div class="progress-fill-app" style="width:100%"></div></div></div></div>
+        <div class="book-card-add"><div class="add-icon">+</div><span class="add-label">Add book</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-title">Continue reading</div>
+      <div class="recent-row"><div class="recent-cover cover-2"></div><div class="recent-info"><div class="recent-title">The Midnight Library</div><div class="recent-sub">Chapter 6 · 34 min left</div></div><div class="recent-arrow">›</div></div>
+      <div class="recent-row"><div class="recent-cover cover-1"></div><div class="recent-info"><div class="recent-title">Atomic Habits</div><div class="recent-sub">Chapter 14 · 12 min left</div></div><div class="recent-arrow">›</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2: UPLOAD -->
+<div class="screen-wrap">
+  <div class="screen-label">Screen 2 <span>Upload a book</span></div>
+  <div class="app-frame">
+    <div class="topnav">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg> Back</div>
+      <div class="app-logo" style="font-size:13px;">Add a new book</div>
+      <div style="width:40px;"></div>
+    </div>
+    <div class="screen-body">
+      <div class="upload-zone">
+        <div class="upload-icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+        <div class="upload-main-text">Drop your PDF here</div>
+        <div class="upload-sub-text">Supported: .pdf · Max 50 MB</div>
+      </div>
+      <div class="upload-or">or</div>
+      <button class="btn-outline">Browse files</button>
+      <div class="divider"></div>
+      <div class="section-title">Reading options</div>
+      <div class="option-row"><div><div class="option-label">Spanish translation</div><div class="option-desc">Show translation below each sentence</div></div><div class="toggle-switch"><div class="toggle-thumb"></div></div></div>
+      <div class="option-row"><div><div class="option-label">Pronunciation guide</div><div class="option-desc">Spanish phonetics for each sentence</div></div><div class="toggle-switch"><div class="toggle-thumb"></div></div></div>
+      <div class="option-row"><div><div class="option-label">Show both by default</div><div class="option-desc">Reveal translation and pronunciation on open</div></div><div class="toggle-switch off"><div class="toggle-thumb"></div></div></div>
+      <button class="btn-primary-full">Process book →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: PROCESSING -->
+<div class="screen-wrap">
+  <div class="screen-label">Screen 3 <span>Processing</span></div>
+  <div class="app-frame">
+    <div class="topnav">
+      <div class="app-logo"><div class="logo-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>Legible</div>
+      <div style="font-size:11px;color:var(--color-text-tertiary);">Processing 1 of 2</div>
+    </div>
+    <div class="screen-body">
+      <div class="processing-book">
+        <div class="proc-cover"><span>Deep Work</span></div>
+        <div class="proc-info">
+          <div class="proc-title">Deep Work</div>
+          <div class="proc-author">Cal Newport · 296 pages</div>
+          <div class="proc-steps">
+            <div class="proc-step"><div class="step-icon step-done"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div><span class="step-label-done">Extracting text from PDF</span></div>
+            <div class="proc-step"><div class="step-icon step-done"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div><span class="step-label-done">Splitting into sentences</span></div>
+            <div class="proc-step"><div class="step-icon step-active"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg></div><span class="step-label-active">Generating translations… (ch. 4 of 14)</span></div>
+            <div class="proc-step"><div class="step-icon step-pending"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg></div><span>Generating pronunciation</span></div>
+          </div>
+          <div class="anim-bar"><div class="anim-fill"></div></div>
+        </div>
+      </div>
+      <div class="proc-queue"><div class="queue-header">Up next</div><div class="queue-item"><div class="queue-dot"></div>Sapiens — Yuval Noah Harari</div></div>
+      <div style="margin-top:16px;text-align:center;font-size:12px;color:var(--color-text-tertiary);font-family:'Lora',serif;font-style:italic;">You can close the app — processing continues in the background.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 4: BOOK DETAIL -->
+<div class="screen-wrap">
+  <div class="screen-label">Screen 4 <span>Book detail</span></div>
+  <div class="app-frame">
+    <div class="topnav">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg> Library</div>
+      <div style="width:40px;"></div>
+    </div>
+    <div class="detail-hero">
+      <div class="detail-cover"><span>The Midnight Library</span></div>
+      <div>
+        <div class="detail-title">The Midnight Library</div>
+        <div class="detail-author">Matt Haig</div>
+        <div class="detail-stats"><div class="detail-stat"><strong>304</strong> pages</div><div class="detail-stat"><strong>5 h 20 m</strong> total</div><div class="detail-stat"><span class="badge badge-ready">ready</span></div></div>
+      </div>
+    </div>
+    <div class="detail-options">
+      <div class="detail-options-title">Show while reading</div>
+      <div class="chip-row"><div class="chip active">Translation</div><div class="chip active">Pronunciation</div><div class="chip">Neither</div></div>
+    </div>
+    <div class="detail-progress">
+      <div class="prog-label"><span>Reading progress</span><span>34% · page 104</span></div>
+      <div class="prog-track"><div class="prog-track-fill"></div></div>
+    </div>
+    <div class="detail-actions">
+      <button class="btn-read"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg> Continue reading</button>
+      <button class="btn-delete">Remove book</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 5: READER -->
+<div class="screen-wrap">
+  <div class="screen-label">Screen 5 <span>Reader</span></div>
+  <div class="app-frame">
+    <div class="reader-topbar">
+      <span class="reader-book-title">The Midnight Library</span>
+      <div class="toggle-row">
+        <div class="pill pill-es" id="btn-es" onclick="toggleLayer('es')"><span class="pill-dot"></span> Traducción</div>
+        <div class="pill pill-pron" id="btn-pron" onclick="toggleLayer('pron')"><span class="pill-dot"></span> Pronunciación</div>
+        <span style="cursor:pointer;color:#8c7e6a;display:flex;align-items:center;">
+          <svg width="14" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </span>
+      </div>
+    </div>
+    <div class="reader-body-inner">
+      <div class="chapter-label">Chapter Six</div>
+      <div class="chapter-title">The Book of Regrets</div>
+      <p class="hint">Tap a sentence · Use pills to show/hide all</p>
+
+      <div class="sentence-block" onclick="toggleBlock(this)">
+        <span class="sentence-en"><span class="drop-cap">S</span>he stood between the shelves, her eyes tracing the spines of infinite books.</span>
+        <div class="layer layer-es"><span class="sentence-es">Ella se encontraba entre las estanterías, con los ojos siguiendo los lomos de libros infinitos.</span></div>
+        <div class="layer layer-pron"><span class="sentence-pron">shi stud bitúin de shélvz, jer áiz tréising de spáinz ov ínfinit búks</span></div>
+      </div>
+
+      <div class="sentence-block" onclick="toggleBlock(this)">
+        <span class="sentence-en">Each one was a life she had not lived, a road untraveled, a word unsaid.</span>
+        <div class="layer layer-es"><span class="sentence-es">Cada uno era una vida que no había vivido, un camino sin recorrer, una palabra sin decir.</span></div>
+        <div class="layer layer-pron"><span class="sentence-pron">ich uán waz a láif shi jad nat livd, a róud antráaveld, a uérd ansed</span></div>
+      </div>
+
+      <div class="sentence-block" onclick="toggleBlock(this)">
+        <span class="sentence-en">The library was quiet in the way only impossible places can be quiet.</span>
+        <div class="layer layer-es"><span class="sentence-es">La biblioteca guardaba silencio de la forma en que solo los lugares imposibles pueden estarlo.</span></div>
+        <div class="layer layer-pron"><span class="sentence-pron">de láibreri waz kuáiet in de uéi óunli impásibel pléisez kan bi kuáiet</span></div>
+      </div>
+
+      <div class="para-gap"></div>
+
+      <div class="sentence-block" onclick="toggleBlock(this)">
+        <span class="sentence-en">Mrs. Elm had explained the rules simply: every book contained a life.</span>
+        <div class="layer layer-es"><span class="sentence-es">La señora Elm había explicado las reglas de forma sencilla: cada libro contenía una vida.</span></div>
+        <div class="layer layer-pron"><span class="sentence-pron">mísez elm jad iksplend de rúulz símpli: évri buk kontéind a láif</span></div>
+      </div>
+
+      <div class="sentence-block" onclick="toggleBlock(this)">
+        <span class="sentence-en">All she had to do was choose — but choosing had always been the hardest thing.</span>
+        <div class="layer layer-es"><span class="sentence-es">Solo tenía que elegir, pero elegir siempre había sido lo más difícil para ella.</span></div>
+        <div class="layer layer-pron"><span class="sentence-pron">ol shi jad tu du waz chuuz — bat chúuzing jad ólweis bin de járdest zing</span></div>
+      </div>
+
+      <div class="reader-divider">· · ·</div>
+
+      <div class="sentence-block" onclick="toggleBlock(this)">
+        <span class="sentence-en"><em>Perhaps understanding was the only kind of escape worth having.</em></span>
+        <div class="layer layer-es"><span class="sentence-es"><em>Quizás comprender era el único tipo de escape que valía la pena tener.</em></span></div>
+        <div class="layer layer-pron"><span class="sentence-pron">perjáps anderstánding waz de óunli káind ov eskéip uérz jáving</span></div>
+      </div>
+    </div>
+
+    <div class="reader-bottombar">
+      <div class="progress-reader"><div class="progress-reader-fill" id="rprog"></div></div>
+      <div class="bottom-meta">
+        <span class="page-info" id="rpg">Page 148 of 436</span>
+        <div class="nav-arrows">
+          <button class="nav-btn" onclick="rChangePage(-1)">‹</button>
+          <button class="nav-btn" onclick="rChangePage(1)">›</button>
+        </div>
+        <span class="time-left">34 min left</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let rPage = 148;
+  let rState = { es: false, pron: false };
+
+  function toggleBlock(block) {
+    const esL = block.querySelector('.layer-es');
+    const prL = block.querySelector('.layer-pron');
+    const anyOn = esL.classList.contains('show') || prL.classList.contains('show');
+    if (anyOn) {
+      esL.classList.remove('show'); prL.classList.remove('show');
+      block.classList.remove('active');
+    } else {
+      if (rState.es) esL.classList.add('show');
+      if (rState.pron) prL.classList.add('show');
+      if (!rState.es && !rState.pron) { esL.classList.add('show'); prL.classList.add('show'); }
+      block.classList.add('active');
+    }
+  }
+
+  function toggleLayer(type) {
+    rState[type] = !rState[type];
+    document.getElementById('btn-' + type).classList.toggle('on', rState[type]);
+    document.querySelectorAll('.layer-' + type).forEach(el => {
+      const block = el.closest('.sentence-block');
+      if (rState[type]) { el.classList.add('show'); block.classList.add('active'); }
+      else {
+        el.classList.remove('show');
+        const other = type === 'es' ? 'pron' : 'es';
+        if (!block.querySelector('.layer-' + other).classList.contains('show')) block.classList.remove('active');
+      }
+    });
+  }
+
+  function rChangePage(dir) {
+    rPage = Math.max(1, Math.min(436, rPage + dir));
+    document.getElementById('rpg').textContent = `Page ${rPage} of 436`;
+    document.getElementById('rprog').style.width = Math.round((rPage / 436) * 100) + '%';
+  }
+</script>

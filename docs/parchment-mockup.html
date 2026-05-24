@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>BilingualReader — Parchment mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: oklch(0.15 0.008 70);
+    --panel: oklch(0.19 0.01 70);
+    --panel-hi: oklch(0.23 0.012 70);
+    --line: oklch(0.30 0.012 70);
+    --line-soft: oklch(0.25 0.01 70);
+    --text: oklch(0.95 0.015 80);
+    --mute: oklch(0.72 0.02 75);
+    --dim: oklch(0.55 0.02 75);
+    --accent: oklch(0.80 0.12 70);
+    --accent-deep: oklch(0.62 0.13 55);
+    --accent-soft: oklch(0.80 0.12 70 / 0.12);
+    --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:oklch(0.12 0.005 70);font-family:var(--sans);color:var(--text)}
+  body{padding:32px;display:flex;flex-direction:column;gap:28px;align-items:center}
+  .doc-head{max-width:1100px;width:100%;color:var(--mute);font-size:13px;line-height:1.6}
+  .doc-head h1{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-0.4px;color:var(--text);margin:0 0 6px;font-style:italic}
+  .doc-head em{color:var(--accent);font-style:italic}
+  .screen{
+    width:1100px;height:760px;background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+  }
+  .screen-label{
+    width:1100px;display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);
+    margin-top:12px;
+  }
+  .screen-label .n{color:var(--accent)}
+
+  /* chrome */
+  .chrome{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:22px 36px 18px;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:baseline;gap:14px}
+  .brand .name{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.5px;font-style:italic}
+  .brand .tag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+  .nav{display:flex;gap:24px;font-size:13px;align-items:center}
+  .nav a{color:var(--mute);text-decoration:none;padding-bottom:4px;border-bottom:1px solid transparent}
+  .nav a.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+  .avatar{
+    width:28px;height:28px;border-radius:14px;background:var(--panel-hi);
+    border:1px solid var(--line);color:var(--mute);
+    display:grid;place-items:center;font-size:11px;font-weight:600
+  }
+
+  /* library */
+  .lib-body{padding:32px 36px;flex:1;overflow:hidden}
+  .lib-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+  .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+  .lib-head h1{font-family:var(--serif);font-size:36px;font-weight:600;margin:0;letter-spacing:-.6px}
+  .lib-head h1 .count{color:var(--dim);font-weight:400;font-style:italic}
+  .filters{display:flex;gap:20px;font-size:12px;color:var(--mute);align-items:center}
+  .filters a{color:var(--mute);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
+  .filters a.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .btn-accent{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 14px;background:var(--accent);color:var(--bg);
+    border-radius:4px;font-weight:500;font-size:12px;
+  }
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line-soft);
+    border-radius:6px;padding:20px;display:flex;gap:18px;min-height:180px;
+  }
+  .spine{
+    width:52px;flex-shrink:0;height:136px;border-radius:2px;position:relative;
+    box-shadow:inset -1px 0 0 var(--bg),0 1px 0 var(--line);
+  }
+  .spine.s1{background:linear-gradient(110deg,oklch(0.32 0.06 40) 0%,oklch(0.32 0.06 40) 92%,oklch(0.2 0.01 70) 100%)}
+  .spine.s2{background:linear-gradient(110deg,oklch(0.32 0.05 120) 0%,oklch(0.32 0.05 120) 92%,oklch(0.2 0.01 70) 100%)}
+  .spine.s3{background:linear-gradient(110deg,oklch(0.32 0.05 200) 0%,oklch(0.32 0.05 200) 92%,oklch(0.2 0.01 70) 100%)}
+  .spine.s4{background:linear-gradient(110deg,oklch(0.32 0.05 350) 0%,oklch(0.32 0.05 350) 92%,oklch(0.2 0.01 70) 100%)}
+  .spine .title{
+    position:absolute;bottom:14px;left:14px;white-space:nowrap;
+    transform:rotate(-90deg);transform-origin:left bottom;
+    font-family:var(--serif);font-size:9px;color:var(--text);font-weight:600;letter-spacing:.3px;
+  }
+  .meta-top{display:flex;align-items:center;gap:8px}
+  .pill{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+  .pill.ready{color:var(--accent)}
+  .pill.dim{color:var(--dim)}
+  .sep{color:var(--dim);font-size:10px}
+  .book-meta{font-size:10px;color:var(--dim);letter-spacing:.3px}
+  .book-title{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.3px;line-height:1.2;text-wrap:pretty;margin:8px 0 2px}
+  .book-author{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--mute);margin-bottom:auto}
+  .progress-row{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:auto;margin-bottom:4px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+  .progress{height:1px;background:var(--line-soft);position:relative}
+  .progress > span{position:absolute;left:0;top:-1px;height:3px;background:var(--accent);display:block}
+  .book-actions{display:flex;gap:14px;font-size:12px;margin-top:10px}
+  .book-actions .primary{color:var(--accent);font-weight:500;display:inline-flex;align-items:center;gap:5px}
+  .book-actions .secondary{color:var(--mute)}
+  .book-body{flex:1;display:flex;flex-direction:column;gap:0}
+
+  /* reader */
+  .reader-head{
+    padding:18px 36px;border-bottom:1px solid var(--line-soft);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .reader-head .ch{font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+  .reader-head .title{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.2px}
+  .reader-head .by{color:var(--dim);font-style:italic;font-weight:400}
+  .layer-group{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+  .layer{padding:5px 10px;border-radius:3px;border:1px solid var(--line);color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+  .layer.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:500}
+  .tool{padding:6px 10px;border:1px solid var(--line);border-radius:3px;color:var(--mute);font-size:12px;display:inline-flex;align-items:center;gap:6px}
+  .progress-rail{position:absolute;top:0;left:0;right:0;height:1px;background:var(--line-soft)}
+  .progress-rail > span{display:block;width:99%;height:100%;background:var(--accent)}
+  .reader-body{flex:1;overflow:hidden;position:relative;padding:8px 36px}
+  .para{padding:24px 0;border-bottom:1px solid var(--line-soft);display:flex;gap:32px}
+  .para .num{font-family:var(--sans);font-size:10px;letter-spacing:2px;color:var(--dim);min-width:50px;padding-top:6px;font-variant-numeric:tabular-nums}
+  .para .body{flex:1;max-width:720px}
+  .en{font-family:var(--serif);font-size:17px;line-height:1.75;color:var(--text);text-wrap:pretty}
+  .ipa{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:8px;letter-spacing:.2px}
+  .es{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.7;color:var(--accent);margin-top:12px;padding-left:14px;border-left:1px solid var(--accent-soft);text-wrap:pretty}
+  .reader-foot{
+    padding:10px 36px;border-top:1px solid var(--line);background:var(--panel);
+    display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mute);letter-spacing:.3px;
+  }
+  .reader-foot .saved{display:flex;align-items:center;gap:5px}
+  .reader-foot .pct{color:var(--accent)}
+
+  /* upload */
+  .up-body{padding:44px 36px;flex:1;display:flex;gap:40px}
+  .up-left{width:260px;flex-shrink:0}
+  .up-left h1{font-family:var(--serif);font-size:30px;font-weight:600;margin:0;letter-spacing:-.5px;line-height:1.15}
+  .up-left .lede{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--mute);line-height:1.55;margin-top:14px}
+  .up-left .support{margin-top:28px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--dim);line-height:1.7}
+  .up-left .support strong{color:var(--mute);font-weight:500;display:block;margin-bottom:6px}
+  .up-right{flex:1;max-width:560px}
+  .drop{
+    border:1px dashed var(--accent);border-radius:4px;background:var(--panel);
+    padding:40px 28px;text-align:center;margin-bottom:22px;
+  }
+  .drop .dot{
+    width:52px;height:52px;border-radius:26px;background:var(--accent-soft);
+    margin:0 auto 14px;display:grid;place-items:center;color:var(--accent);
+  }
+  .drop .title{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.2px}
+  .drop .hint{font-size:13px;color:var(--mute);margin-top:6px}
+  .drop .hint a{color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none}
+  .setting-head{margin-bottom:8px;font-size:12px;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+  .setting{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .setting .label{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text)}
+  .setting .sub{font-size:12px;color:var(--mute);margin-top:2px}
+  .setting .state{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+  .setting .state.on{color:var(--accent)}
+  .state .dot{width:10px;height:10px;border-radius:5px;border:1px solid var(--line)}
+  .state.on .dot{background:var(--accent);border-color:var(--accent)}
+  .up-foot{margin-top:28px;display:flex;align-items:center;justify-content:space-between}
+  .up-foot .note{font-size:12px;color:var(--dim);font-style:italic;font-family:var(--serif)}
+  .btn-begin{padding:10px 22px;background:var(--accent);color:var(--bg);border-radius:3px;font-weight:500;font-size:13px;display:inline-flex;align-items:center;gap:8px}
+
+  svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+</style>
+</head>
+<body>
+
+<div class="doc-head">
+  <h1>Parchment <em>— selected direction</em></h1>
+  <div>Dark-mode editorial reading app. Warm amber accent, serif-forward for content, book-spine metaphor in the library, generous reading measure. These three screens are the full spec for the implementation pass.</div>
+</div>
+
+<!-- LIBRARY -->
+<div class="screen-label"><span class="n">01 · Library</span><span>/library</span></div>
+<div class="screen">
+  <header class="chrome">
+    <div class="brand">
+      <div class="name">Bilingual Reader</div>
+      <div class="tag">EN · ES</div>
+    </div>
+    <nav class="nav">
+      <a class="active">Library</a>
+      <a>Upload</a>
+      <div class="avatar">mm</div>
+    </nav>
+  </header>
+  <div class="lib-body">
+    <div class="lib-head">
+      <div>
+        <div class="eyebrow">Your shelf</div>
+        <h1>Library <span class="count">· 4</span></h1>
+      </div>
+      <div class="filters">
+        <a class="on">All</a><a>Reading</a><a>Finished</a><a>Processing</a>
+        <span class="btn-accent"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New book</span>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="spine s1"><div class="title">Models</div></div>
+        <div class="book-body">
+          <div class="meta-top"><span class="pill ready">Ready</span><span class="sep">·</span><span class="book-meta">312 pp</span></div>
+          <div class="book-title">Models — Attract Women Through Honesty</div>
+          <div class="book-author">Mark Manson · 2016</div>
+          <div style="flex:1"></div>
+          <div class="progress-row"><span>99% read</span><span>2 hours ago</span></div>
+          <div class="progress"><span style="width:99%"></span></div>
+          <div class="book-actions">
+            <span class="primary">Continue reading <svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            <span class="secondary">Details</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="spine s2"><div class="title">Just Listen</div></div>
+        <div class="book-body">
+          <div class="meta-top"><span class="pill ready">Ready</span><span class="sep">·</span><span class="book-meta">268 pp</span></div>
+          <div class="book-title">Just Listen</div>
+          <div class="book-author">Mark Goulston · 2010</div>
+          <div style="flex:1"></div>
+          <div class="progress-row"><span>0% read</span><span>Not started</span></div>
+          <div class="progress"><span style="width:0%"></span></div>
+          <div class="book-actions">
+            <span class="primary">Continue reading <svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            <span class="secondary">Details</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="spine s3"><div class="title">Almanack</div></div>
+        <div class="book-body">
+          <div class="meta-top"><span class="pill dim">Processing</span><span class="sep">·</span><span class="book-meta">244 pp</span></div>
+          <div class="book-title">The Almanack of Naval Ravikant</div>
+          <div class="book-author">Eric Jorgenson · 2020</div>
+          <div style="flex:1"></div>
+          <div class="progress-row"><span>42% read</span><span>—</span></div>
+          <div class="progress"><span style="width:42%"></span></div>
+          <div class="book-actions"><span class="secondary">Processing · 42%</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="spine s4"><div class="title">Atomic Habits</div></div>
+        <div class="book-body">
+          <div class="meta-top"><span class="pill ready">Ready</span><span class="sep">·</span><span class="book-meta">320 pp</span></div>
+          <div class="book-title">Atomic Habits</div>
+          <div class="book-author">James Clear · 2018</div>
+          <div style="flex:1"></div>
+          <div class="progress-row"><span>34% read</span><span>Yesterday</span></div>
+          <div class="progress"><span style="width:34%"></span></div>
+          <div class="book-actions">
+            <span class="primary">Continue reading <svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            <span class="secondary">Details</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- READER -->
+<div class="screen-label"><span class="n">02 · Reader</span><span>/reader/:bookId</span></div>
+<div class="screen">
+  <header class="chrome">
+    <div class="brand">
+      <div class="name">Bilingual Reader</div>
+      <div class="tag">EN · ES</div>
+    </div>
+    <nav class="nav">
+      <a class="active">Library</a>
+      <a>Upload</a>
+      <div class="avatar">mm</div>
+    </nav>
+  </header>
+  <div class="reader-head">
+    <div>
+      <div class="ch">Chapter 3 · Honesty</div>
+      <div class="title">Models <span class="by">by Mark Manson</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px">
+      <div class="layer-group">
+        <span>Layers:</span>
+        <span class="layer on"><svg width="10" height="10" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg> Spanish</span>
+        <span class="layer">Pronunciation</span>
+      </div>
+      <span class="tool"><svg width="12" height="12" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> Aa</span>
+    </div>
+  </div>
+  <div class="reader-body">
+    <div class="progress-rail"><span></span></div>
+    <div class="para">
+      <div class="num">§ 1021</div>
+      <div class="body">
+        <div class="en">But what I learned is that regardless of what you say to a woman, the intention and implications of why you are saying it are far more powerful than the words themselves.</div>
+        <div class="ipa">/ bət wɒt aɪ lɜːnd ɪz ðət rɪˈɡɑːdləs əv wɒt juː seɪ tə ə ˈwʊmən /</div>
+        <div class="es">Pero lo que aprendí es que, independientemente de lo que le digas a una mujer, la intención y las implicaciones de por qué lo estás diciendo son mucho más poderosas que las palabras mismas.</div>
+      </div>
+    </div>
+    <div class="para">
+      <div class="num">§ 1022</div>
+      <div class="body">
+        <div class="en">You can say the lamest and grossest thing to women, and if the sub‑communication is, "I really don't care if you laugh or run away horrified, but here's who I am, take it or leave it," this sub‑communicates a rock‑bottom level of investment and an incredibly high level of vulnerability.</div>
+        <div class="es">Puedes decirle a las mujeres la cosa más ridícula y desagradable y, si la subcomunicación es: «Realmente no me importa si te ríes o sales corriendo horrorizada, pero aquí estoy yo, tómalo o déjalo», esta subcomunicación transmite un nivel bajísimo de inversión y un nivel increíblemente alto de vulnerabilidad.</div>
+      </div>
+    </div>
+    <div class="para">
+      <div class="num">§ 1023</div>
+      <div class="body">
+        <div class="en">Does this mean that saying grotesque things to women for no other reason than to self‑amuse will get you laid?</div>
+        <div class="es">¿Esto significa que decir cosas grotescas a las mujeres, sin otro motivo que divertirte tú mismo, hará que te acuestes con ellas?</div>
+      </div>
+    </div>
+  </div>
+  <div class="reader-foot">
+    <div>§ 1021 — 1024 of 2,341</div>
+    <div style="display:flex;align-items:center;gap:18px">
+      <div class="saved"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg> Progress saved · 2 min ago</div>
+      <div class="pct">99% read</div>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD -->
+<div class="screen-label"><span class="n">03 · Upload</span><span>/upload</span></div>
+<div class="screen">
+  <header class="chrome">
+    <div class="brand">
+      <div class="name">Bilingual Reader</div>
+      <div class="tag">EN · ES</div>
+    </div>
+    <nav class="nav">
+      <a>Library</a>
+      <a class="active">Upload</a>
+      <div class="avatar">mm</div>
+    </nav>
+  </header>
+  <div class="up-body">
+    <div class="up-left">
+      <div class="eyebrow">Add to shelf</div>
+      <h1>A new book, in two tongues.</h1>
+      <p class="lede">Drop a PDF below. We'll extract its text and quietly prepare the Spanish layer while you wait.</p>
+      <div class="support">
+        <strong>What we support</strong>
+        PDF only · up to 50 MB<br/>
+        English source text<br/>
+        Scanned books supported (OCR)
+      </div>
+    </div>
+    <div class="up-right">
+      <div class="drop">
+        <div class="dot"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></svg></div>
+        <div class="title">Drop your PDF here</div>
+        <div class="hint">or <a>choose from your computer</a></div>
+      </div>
+      <div class="setting-head">Defaults for this book</div>
+      <div class="setting">
+        <div>
+          <div class="label">Spanish translation</div>
+          <div class="sub">Shown under each paragraph</div>
+        </div>
+        <div class="state on"><div class="dot"></div>On</div>
+      </div>
+      <div class="setting">
+        <div>
+          <div class="label">Pronunciation (IPA)</div>
+          <div class="sub">Phonetic line below English</div>
+        </div>
+        <div class="state"><div class="dot"></div>Off</div>
+      </div>
+      <div class="setting">
+        <div>
+          <div class="label">Section index</div>
+          <div class="sub">Number paragraphs for bookmarking</div>
+        </div>
+        <div class="state on"><div class="dot"></div>On</div>
+      </div>
+      <div class="up-foot">
+        <div class="note">Processing takes ~2–4 min per 100 pages.</div>
+        <span class="btn-begin">Begin upload <svg width="13" height="13" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

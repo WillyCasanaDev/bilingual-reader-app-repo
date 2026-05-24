@@ -1,0 +1,45 @@
+# Dependencies - never upload these (they are huge and can be reinstalled)
+node_modules/
+frontend/node_modules/
+
+# Angular build cache
+.angular/
+frontend/.angular/
+
+# Build output
+dist/
+frontend/dist/
+
+# Environment files and config with secrets (API keys, DB passwords)
+.env
+.env.local
+.env.*.local
+frontend/src/environments/environment.prod.ts
+backend/**/appsettings.json
+backend/**/appsettings.Development.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor files
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Uploaded files / runtime storage (user data, not source code)
+backend/**/storage/
+
+# .NET build output
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+npm-debug.log*
